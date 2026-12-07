@@ -3,7 +3,7 @@ import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { COMPANY_INFO } from "@/data/company";
+import { COMPANY_INFO, SOCIAL_LINKS } from "@/data/company";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -20,27 +20,34 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F4F3EF",
+  themeColor: "#0A1936",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "Maximum Pixel | Video Production & Editing Studio in Jaipur",
+    default: "Maximum Pixel | Video Shoot & Reel Editing Studio Jaipur",
     template: "%s | Maximum Pixel",
   },
   description:
-    "Maximum Pixel is a Jaipur-based video production and editing studio creating professional visual content for brands, businesses and creators.",
+    "Jaipur video production & reel editing studio for brands, cafes, weddings & event planners. Pan-India remote editing & flexible custom quotes.",
   keywords: [
     "Video Production Studio Jaipur",
-    "Video Editing Studio Jaipur",
-    "Commercial Video Production Jaipur",
-    "Brand Films Jaipur",
-    "Product Video Shoot Jaipur",
-    "Post-Production Studio Jaipur",
+    "Instagram Reel Shoot Jaipur",
+    "Reel Maker in Jaipur",
+    "Video Editing Services Jaipur",
+    "Wedding Reel Editor Jaipur",
+    "Event Planner Video Editor Jaipur",
+    "Cafe Reel Shoot Jaipur",
+    "Salon Gym Restaurant Hotel Reel Shoot Jaipur",
+    "Budget Video Shoot Jaipur Under 3000 5000",
+    "Event Company Video Shoot Edit Jaipur",
+    "Commercial Videographer Jaipur",
+    "Remote Video Editing Services India",
+    "Freelance Video Editor India",
+    "Vaishali Nagar C-Scheme Video Studio",
     "Maximum Pixel",
-    "MaximumPixel",
   ],
   authors: [{ name: "Krishna Rajak" }, { name: "Maximum Pixel Studio" }],
   creator: "Maximum Pixel",
@@ -68,23 +75,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: COMPANY_INFO.siteUrl,
     siteName: "Maximum Pixel",
-    title: "Maximum Pixel | Video Production & Editing Studio in Jaipur",
+    title: "Maximum Pixel | Video Shoot & Reel Editing Studio Jaipur",
     description:
-      "Maximum Pixel is a Jaipur-based video production and editing studio creating professional visual content for brands, businesses and creators.",
+      "Jaipur video production & reel editing studio for brands, cafes, weddings & event planners. Pan-India remote editing & flexible custom quotes.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Maximum Pixel — Video Production & Editing Studio in Jaipur",
+        alt: "Maximum Pixel — Video Shoot & Reel Editing Studio in Jaipur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maximum Pixel | Video Production & Editing Studio in Jaipur",
+    title: "Maximum Pixel | Video Shoot & Reel Editing Studio Jaipur",
     description:
-      "Maximum Pixel is a Jaipur-based video production and editing studio creating professional visual content for brands, businesses and creators.",
+      "Jaipur video production & reel editing studio for brands, cafes, weddings & event planners. Pan-India remote editing & flexible custom quotes.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -114,10 +121,10 @@ export default function RootLayout({
     logo: `${COMPANY_INFO.siteUrl}/images/brand/logo.png`,
     image: `${COMPANY_INFO.siteUrl}/og-image.jpg`,
     description:
-      "Maximum Pixel is a Jaipur-based video production and post-production studio creating commercial films, brand videos, product shoots, and editing for brands, businesses and creators.",
+      "Jaipur video production and reel editing studio serving brands, cafes, weddings, event planners and creators across Jaipur and remotely across India.",
     telephone: "+917878736798",
     email: COMPANY_INFO.email,
-    priceRange: "₹400 - ₹24500",
+    priceRange: "₹1,000 – ₹24,000+",
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
@@ -126,32 +133,48 @@ export default function RootLayout({
       postalCode: "302001",
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 26.9124,
+      longitude: 75.7873,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "20:00",
+      },
+    ],
+    sameAs: SOCIAL_LINKS.filter((s) => s.name === "Instagram").map((s) => s.url),
     areaServed: [
       { "@type": "City", name: "Jaipur" },
+      { "@type": "Place", name: "Vaishali Nagar, Jaipur" },
+      { "@type": "Place", name: "C-Scheme, Jaipur" },
+      { "@type": "Place", name: "Malviya Nagar, Jaipur" },
+      { "@type": "Place", name: "Mansarovar, Jaipur" },
+      { "@type": "Place", name: "Sitapura, Jaipur" },
       { "@type": "State", name: "Rajasthan" },
       { "@type": "Country", name: "India" },
     ],
-    founders: [
+    founder: [
       {
         "@type": "Person",
         name: "Krishna Rajak",
         jobTitle: "Founder & Creative Lead",
       },
+    ],
+    employee: [
       {
         "@type": "Person",
         name: "Vishwajeet Barman",
-        jobTitle: "Co-Founder & Visual Lead",
+        jobTitle: "Team Member · Visual & Editing Lead",
       },
       {
         "@type": "Person",
         name: "Rahul Gyanchandani",
-        jobTitle: "Co-Founder & Strategist",
+        jobTitle: "Team Member · Production & Strategy",
       },
-    ],
-    sameAs: [
-      "https://www.instagram.com/maximumpixel.jaipur",
-      "https://youtube.com/@maximumpixel",
-      "https://linkedin.com/company/maximumpixel",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -210,7 +233,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <meta name="theme-color" content="#F4F3EF" />
+        <meta name="theme-color" content="#0A1936" />
         <meta
           name="google-site-verification"
           content="k5pYJ-ctLiw362ugrGOEYiTYqQDSlKw8ewmp7iQn7d8"
@@ -224,7 +247,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body className="min-h-screen bg-[#F4F3EF] text-[#171717] flex flex-col antialiased">
+      <body className="min-h-screen bg-[#EDEDF5] text-[#0A1936] flex flex-col antialiased">
         <Header />
         <main className="flex-1 w-full">{children}</main>
         <Footer />

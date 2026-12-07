@@ -55,21 +55,21 @@ export async function sendContactNotification({
 
   const transporter = isGmail
     ? nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: cleanUser,
-          pass: cleanPass,
-        },
-      })
+      service: "gmail",
+      auth: {
+        user: cleanUser,
+        pass: cleanPass,
+      },
+    })
     : nodemailer.createTransport({
-        host,
-        port,
-        secure: port === 465 || secure,
-        auth: {
-          user: cleanUser,
-          pass: cleanPass,
-        },
-      });
+      host,
+      port,
+      secure: port === 465 || secure,
+      auth: {
+        user: cleanUser,
+        pass: cleanPass,
+      },
+    });
 
   const safeName = escapeHtml(name);
   const safeCompany = company ? escapeHtml(company) : "Not provided";
@@ -100,28 +100,28 @@ Project Description:
 ${message}
     `,
     html: `
-      <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background-color: #F4F3EF; color: #171717; border: 1px solid #DAD8D1;">
-        <div style="border-bottom: 1px solid #DAD8D1; padding-bottom: 16px; margin-bottom: 24px;">
-          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #A78B70;">New Project Inquiry</p>
-          <h2 style="margin: 6px 0 0 0; font-size: 22px; color: #171717;">Maximum Pixel Studio</h2>
+      <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background-color: #F7F7FA; color: #0A1936; border: 1px solid #D8D9E6;">
+        <div style="border-bottom: 1px solid #D8D9E6; padding-bottom: 16px; margin-bottom: 24px;">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F58C1F;">New Project Inquiry</p>
+          <h2 style="margin: 6px 0 0 0; font-size: 22px; color: #0A1936;">Maximum Pixel Studio</h2>
         </div>
 
-        <table style="width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #DAD8D1; margin-bottom: 20px; font-size: 14px;">
-          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; color: #777873; width: 38%;">Name</td><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; font-weight: 600;">${safeName}</td></tr>
-          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; color: #777873;">Brand / Business</td><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1;">${safeCompany}</td></tr>
-          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; color: #777873;">Email</td><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1;"><a href="mailto:${safeEmail}" style="color: #171717;">${safeEmail}</a></td></tr>
-          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; color: #777873;">Phone / WhatsApp</td><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1;">${safePhone}</td></tr>
-          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; color: #777873;">Project Type</td><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1;">${safeProjectType}</td></tr>
-          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1; color: #777873;">Expected Date</td><td style="padding: 10px 14px; border-bottom: 1px solid #DAD8D1;">${safeExpectedDate}</td></tr>
-          <tr><td style="padding: 10px 14px; color: #777873;">Budget Range</td><td style="padding: 10px 14px;">${safeBudget}</td></tr>
+        <table style="width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #D8D9E6; margin-bottom: 20px; font-size: 14px;">
+          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; color: #555873; width: 38%;">Name</td><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; font-weight: 600;">${safeName}</td></tr>
+          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; color: #555873;">Brand / Business</td><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6;">${safeCompany}</td></tr>
+          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; color: #555873;">Email</td><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6;"><a href="mailto:${safeEmail}" style="color: #0A1936;">${safeEmail}</a></td></tr>
+          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; color: #555873;">Phone / WhatsApp</td><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6;">${safePhone}</td></tr>
+          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; color: #555873;">Project Type</td><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6;">${safeProjectType}</td></tr>
+          <tr><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6; color: #555873;">Expected Date</td><td style="padding: 10px 14px; border-bottom: 1px solid #D8D9E6;">${safeExpectedDate}</td></tr>
+          <tr><td style="padding: 10px 14px; color: #555873;">Budget Range</td><td style="padding: 10px 14px;">${safeBudget}</td></tr>
         </table>
 
-        <div style="background: #FFFFFF; border: 1px solid #DAD8D1; padding: 16px; margin-bottom: 24px;">
-          <p style="margin: 0 0 8px 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #A78B70;">Project Brief</p>
-          <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; font-size: 14px; color: #171717;">${safeMessage}</p>
+        <div style="background: #FFFFFF; border: 1px solid #D8D9E6; padding: 16px; margin-bottom: 24px;">
+          <p style="margin: 0 0 8px 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F58C1F;">Project Brief</p>
+          <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; font-size: 14px; color: #0A1936;">${safeMessage}</p>
         </div>
 
-        <p style="font-size: 12px; color: #777873; margin: 0;">Maximum Pixel · Jaipur, Rajasthan, India</p>
+        <p style="font-size: 12px; color: #555873; margin: 0;">Maximum Pixel · Jaipur, Rajasthan, India</p>
       </div>
     `,
   };
@@ -145,25 +145,25 @@ Jaipur, Rajasthan, India
 https://www.maximumpixel.online
     `,
     html: `
-      <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background-color: #F4F3EF; color: #171717; border: 1px solid #DAD8D1;">
-        <div style="border-bottom: 1px solid #DAD8D1; padding-bottom: 16px; margin-bottom: 24px;">
-          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #A78B70;">Maximum Pixel · Jaipur</p>
-          <h1 style="margin: 6px 0 0 0; font-size: 22px; color: #171717;">We have received your inquiry.</h1>
+      <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background-color: #F7F7FA; color: #0A1936; border: 1px solid #D8D9E6;">
+        <div style="border-bottom: 1px solid #D8D9E6; padding-bottom: 16px; margin-bottom: 24px;">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F58C1F;">Maximum Pixel · Jaipur</p>
+          <h1 style="margin: 6px 0 0 0; font-size: 22px; color: #0A1936;">We have received your inquiry.</h1>
         </div>
 
-        <p style="font-size: 14px; line-height: 1.6; color: #171717;">Hi ${safeName},</p>
-        <p style="font-size: 14px; line-height: 1.6; color: #777873;">
-          Thank you for getting in touch with Maximum Pixel regarding <strong style="color: #171717;">${safeProjectType}</strong>. Our team is reviewing your project brief and will get back to you with next steps.
+        <p style="font-size: 14px; line-height: 1.6; color: #0A1936;">Hi ${safeName},</p>
+        <p style="font-size: 14px; line-height: 1.6; color: #555873;">
+          Thank you for getting in touch with Maximum Pixel regarding <strong style="color: #0A1936;">${safeProjectType}</strong>. Our team is reviewing your project brief and will get back to you with next steps.
         </p>
 
-        <div style="background: #FFFFFF; border: 1px solid #DAD8D1; padding: 16px; margin: 20px 0;">
-          <p style="margin: 0 0 8px 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #A78B70;">Summary Submitted</p>
-          <p style="margin: 0; white-space: pre-wrap; font-size: 13px; line-height: 1.5; color: #777873;">${safeMessage}</p>
+        <div style="background: #FFFFFF; border: 1px solid #D8D9E6; padding: 16px; margin: 20px 0;">
+          <p style="margin: 0 0 8px 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F58C1F;">Summary Submitted</p>
+          <p style="margin: 0; white-space: pre-wrap; font-size: 13px; line-height: 1.5; color: #555873;">${safeMessage}</p>
         </div>
 
-        <p style="font-size: 13px; color: #777873; line-height: 1.6;">
-          Direct WhatsApp: <a href="https://wa.me/917878736798" style="color: #171717;">+91 78787 36798</a><br />
-          Email: <a href="mailto:info@maximumpixel.online" style="color: #171717;">info@maximumpixel.online</a>
+        <p style="font-size: 13px; color: #555873; line-height: 1.6;">
+          Direct WhatsApp: <a href="https://wa.me/917878736798" style="color: #0A1936;">+91 78787 36798</a><br />
+          Email: <a href="mailto:info@maximumpixel.online" style="color: #0A1936;">info@maximumpixel.online</a>
         </p>
       </div>
     `,

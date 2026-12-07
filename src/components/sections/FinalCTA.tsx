@@ -18,15 +18,15 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({
   ctaHref = "/contact",
 }) => {
   return (
-    <section className="bg-[#171717] text-[#F4F3EF] border-t border-[#2D2D2A]">
+    <section className="bg-[#0A1936] text-[#F7F7FA] border-t border-[#1E3D78]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-4">
-            <p className="editorial-label text-[#A78B70]">{eyebrow}</p>
+            <p className="editorial-label text-[#F58C1F]">{eyebrow}</p>
             <h2 className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.02] text-[#FFFFFF]">
               {headline}
             </h2>
-            <p className="text-base sm:text-lg text-[#B8B6AF] max-w-xl leading-relaxed pt-1">
+            <p className="text-base sm:text-lg text-[#C8CBE0] max-w-xl leading-relaxed pt-1">
               {description}
             </p>
           </div>

@@ -39,7 +39,7 @@ export const CORE_SERVICES: CoreService[] = [
     ],
     processSummary:
       "Brief alignment → Shot list & location readiness → On-site filming → Organized footage transfer.",
-    relatedProjectSlug: "brand-film-cinematography",
+    relatedProjectSlug: "27-fashion-rang-rajasthan-model-shoot-01",
   },
   {
     number: "02",
@@ -67,7 +67,7 @@ export const CORE_SERVICES: CoreService[] = [
     ],
     processSummary:
       "Raw file intake & brief → Rough cut assembly → Sound, captions & colour grade → Review & final export.",
-    relatedProjectSlug: "espresso-craft-edit",
+    relatedProjectSlug: "02-automotive-cinematic-edit-01",
   },
   {
     number: "03",
@@ -95,7 +95,7 @@ export const CORE_SERVICES: CoreService[] = [
     ],
     processSummary:
       "Discovery → Pre-production & references → On-location shoot → Edit, grade & review → Master delivery.",
-    relatedProjectSlug: "artisan-cafe-commercial-reel",
+    relatedProjectSlug: "01-cafe-skyfall-ambience-reel",
   },
   {
     number: "04",

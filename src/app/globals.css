@@ -3,16 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --color-canvas: #F4F3EF;
-  --color-charcoal: #171717;
-  --color-muted: #777873;
-  --color-stone: #DAD8D1;
-  --color-bronze: #A78B70;
+  --color-canvas: #EDEDF5;
+  --color-paper: #F7F7FA;
+  --color-charcoal: #0A1936;
+  --color-muted: #555873;
+  --color-stone: #D8D9E6;
+  --color-bronze: #F58C1F;
   --color-white: #FFFFFF;
 }
 
 html {
-  background-color: var(--color-canvas);
+  background-color: var(--color-charcoal);
   color: var(--color-charcoal);
   -webkit-text-size-adjust: 100%;
 }
@@ -40,6 +41,52 @@ body {
   letter-spacing: 0.14em;
 }
 
+/* Subtle architectural grid for dark studio frames */
+.studio-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle atmospheric royal navy & amber depth for dark hero */
+.studio-hero-depth {
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(23, 53, 110, 0.58), transparent 54%),
+    radial-gradient(circle at 12% 88%, rgba(245, 140, 31, 0.09), transparent 44%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Subtle architectural grid for light editorial frames */
+.studio-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Slow restrained ticker animation */
+@keyframes editorial-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-editorial-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 34s linear infinite;
+}
+
+.animate-editorial-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -47,21 +94,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F3EF;
+  background: #0A1936;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C4C1B8;
+  background: #4A4842;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #777873;
+  background: #F58C1F;
 }
 
 /* Text Selection */
 ::selection {
-  background: #171717;
-  color: #F4F3EF;
+  background: #F58C1F;
+  color: #0A1936;
 }
 
 /* Respect Reduced Motion */
@@ -73,5 +120,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .animate-editorial-marquee {
+    animation: none !important;
   }
 }

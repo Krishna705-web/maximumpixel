@@ -13,13 +13,13 @@ export const Logo: React.FC<LogoProps> = ({
   showMark = true,
   className = "",
 }) => {
-  const textColor = variant === "light" ? "text-[#171717]" : "text-[#FFFFFF]";
-  const subColor = variant === "light" ? "text-[#777873]" : "text-[#A7A7A2]";
+  const textColor = variant === "light" ? "text-[#0A1936]" : "text-[#FFFFFF]";
+  const subColor = variant === "light" ? "text-[#555873]" : "text-[#969AB8]";
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78B70] ${className}`}
+      className={`inline-flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F58C1F] ${className}`}
       aria-label="Maximum Pixel Home"
     >
       {showMark && (

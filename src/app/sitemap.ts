@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
 import { COMPANY_INFO } from "@/data/company";
 import { PROJECTS } from "@/data/projects";
+import { JAIPUR_SEO_PAGES } from "@/data/seoLandings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = COMPANY_INFO.siteUrl;
-  const updated = new Date("2026-11-26T00:00:00.000Z");
+  const updated = new Date("2026-12-03T00:00:00.000Z");
+  const sequelNoIndex = new Set([3, 5, 6, 28, 30]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -51,12 +53,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.filter(
+    (project) => !sequelNoIndex.has(project.archiveOrder)
+  ).map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
     lastModified: updated,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const jaipurRoutes: MetadataRoute.Sitemap = JAIPUR_SEO_PAGES.map((page) => ({
+    url: `${baseUrl}/jaipur/${page.slug}`,
+    lastModified: updated,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...jaipurRoutes, ...projectRoutes];
 }

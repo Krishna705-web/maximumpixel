@@ -25,7 +25,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-sans font-medium uppercase tracking-[0.12em] rounded-[2px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A78B70] disabled:opacity-50 disabled:pointer-events-none select-none";
+    "inline-flex items-center justify-center font-sans font-medium uppercase tracking-[0.12em] rounded-[2px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#F58C1F] disabled:opacity-50 disabled:pointer-events-none select-none";
 
   const sizeStyles = {
     sm: "px-4 py-2 text-[11px] gap-2",
@@ -34,13 +34,13 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: "bg-[#171717] text-[#F4F3EF] hover:bg-[#2E2E2B] border border-[#171717]",
+    primary: "bg-[#0A1936] text-[#F7F7FA] hover:bg-[#16336B] border border-[#0A1936]",
     outline:
-      "bg-transparent text-[#171717] border border-[#171717]/30 hover:border-[#171717] hover:bg-[#171717] hover:text-[#F4F3EF]",
+      "bg-transparent text-[#0A1936] border border-[#0A1936]/35 hover:border-[#0A1936] hover:bg-[#0A1936] hover:text-[#F7F7FA]",
     "dark-outline":
-      "bg-transparent text-[#FFFFFF] border border-white/30 hover:border-white hover:bg-white hover:text-[#171717]",
+      "bg-transparent text-[#F7F7FA] border border-[#F7F7FA]/30 hover:border-[#F58C1F] hover:text-[#F58C1F]",
     bronze:
-      "bg-[#A78B70] text-[#FFFFFF] hover:bg-[#8C7158] border border-[#A78B70]",
+      "bg-[#F58C1F] text-[#0A1936] font-semibold hover:bg-[#FFA142] border border-[#F58C1F]",
   };
 
   const widthStyle = fullWidth ? "w-full" : "";

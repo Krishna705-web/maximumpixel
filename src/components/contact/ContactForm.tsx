@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { CheckCircle2, AlertCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const PROJECT_TYPES = [
@@ -13,13 +13,52 @@ const PROJECT_TYPES = [
   "Monthly Package",
 ] as const;
 
-const BUDGET_RANGES = [
+const BUDGET_SUGGESTIONS = [
   "Prefer to discuss",
-  "Under ₹5,000",
-  "₹5,000 – ₹15,000",
-  "₹15,000 – ₹30,000",
-  "₹30,000+",
+  "₹1,000 – ₹3,500",
+  "₹3,500 – ₹8,500",
+  "₹8,500 – ₹18,000",
+  "₹18,000 – ₹35,000",
+  "₹35,000+",
 ] as const;
+
+const QUICK_PRESETS = [
+  {
+    id: "reel-shoot-edit",
+    label: "Shoot + Edit · Starts ₹3,000+",
+    projectType: "Complete Shoot + Edit",
+    budgetRange: "₹3,500 – ₹8,500",
+    note: "Interested in Complete Shoot + Edit (1 reel starts ₹3,000+; multi-reel bundles ₹7,000–₹14,500). Target deliverables & shoot date: ",
+  },
+  {
+    id: "edit-only",
+    label: "Editing Only · Starts ₹1,000+",
+    projectType: "Video Editing",
+    budgetRange: "₹1,000 – ₹3,500",
+    note: "Looking for Video Editing Only (starts ₹1,000–₹3,000+ per reel or bundle). Category (Wedding / Decor / Cafe / Fashion) & clip count: ",
+  },
+  {
+    id: "location-shoot",
+    label: "Location Shoot · Starts ₹2,500+",
+    projectType: "Video Production",
+    budgetRange: "₹3,500 – ₹8,500",
+    note: "Interested in On-Location Video Shoot (2h ₹2,500 · Half-day ₹4,500 · Full-day ₹8,000–₹9,000). Jaipur location & date: ",
+  },
+  {
+    id: "monthly-retainer",
+    label: "Monthly Plan · Starts ₹8,500+",
+    projectType: "Monthly Package",
+    budgetRange: "₹8,500 – ₹18,000",
+    note: "Interested in a flexible Monthly Content Retainer (starts ₹8,500–₹24,000+/mo). Monthly reel target & brand details: ",
+  },
+  {
+    id: "wedding-planner",
+    label: "Wedding / Planner Reels · ₹1,200+",
+    projectType: "Complete Shoot + Edit",
+    budgetRange: "₹3,500 – ₹8,500",
+    note: "Looking for Wedding House or Event Planner reels (Decor / Entry / Funny / Emotional). Shoot + Edit or Edit Only & dates: ",
+  },
+];
 
 export const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -34,6 +73,8 @@ export const ContactForm: React.FC = () => {
     hp: "",
   });
 
+  const [lockedEstimate, setLockedEstimate] = useState<string | null>(null);
+  const [activePresetId, setActivePresetId] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -42,6 +83,12 @@ export const ContactForm: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const srv = params.get("service");
     const project = params.get("project");
+    const budget = params.get("budget");
+    const estimate = params.get("estimate");
+
+    if (budget) {
+      setFormData((prev) => ({ ...prev, budgetRange: budget }));
+    }
 
     if (srv) {
       const matched = PROJECT_TYPES.find(
@@ -54,7 +101,17 @@ export const ContactForm: React.FC = () => {
       }
     }
 
-    if (project) {
+    if (estimate) {
+      setLockedEstimate(estimate);
+      setFormData((prev) =>
+        prev.message
+          ? prev
+          : {
+              ...prev,
+              message: `Selected Package / Estimate: ${estimate}\n\nBrief details & preferred dates: `,
+            }
+      );
+    } else if (project) {
       setFormData((prev) =>
         prev.message
           ? prev
@@ -65,6 +122,17 @@ export const ContactForm: React.FC = () => {
       );
     }
   }, []);
+
+  const applyPreset = (preset: (typeof QUICK_PRESETS)[number]) => {
+    setActivePresetId(preset.id);
+    setLockedEstimate(null);
+    setFormData((prev) => ({
+      ...prev,
+      projectType: preset.projectType,
+      budgetRange: preset.budgetRange,
+      message: preset.note,
+    }));
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -118,6 +186,8 @@ export const ContactForm: React.FC = () => {
           data.message ||
             "Your inquiry has been received. Our team will review your brief and reply shortly."
         );
+        setLockedEstimate(null);
+        setActivePresetId(null);
         setFormData({
           name: "",
           company: "",
@@ -142,9 +212,9 @@ export const ContactForm: React.FC = () => {
   };
 
   const inputClasses =
-    "w-full px-4 py-3 bg-[#F4F3EF] border border-[#DAD8D1] rounded-[2px] text-sm text-[#171717] placeholder-[#777873]/70 focus:outline-none focus:border-[#171717] transition-colors";
+    "w-full px-4 py-3 bg-[#FFFFFF] border border-[#D8D9E6] rounded-[2px] text-sm text-[#0A1936] placeholder-[#555873]/70 focus:outline-none focus:border-[#0A1936] transition-colors";
   const labelClasses =
-    "block text-[11px] font-medium uppercase tracking-[0.14em] text-[#777873] mb-2";
+    "block text-[11px] font-medium uppercase tracking-[0.14em] text-[#555873] mb-2";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -160,12 +230,60 @@ export const ContactForm: React.FC = () => {
         className="hidden"
       />
 
+      {/* Locked Estimate Banner (when arriving from Services / Pricing) */}
+      {lockedEstimate && (
+        <div className="p-4 bg-[#0A1936] text-[#F7F7FA] border border-[#F58C1F] rounded-[2px] flex items-start justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#F58C1F]">
+              Selected Package / Estimate
+            </p>
+            <p className="text-xs sm:text-sm text-[#D8D9E6] leading-relaxed">
+              {lockedEstimate}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLockedEstimate(null)}
+            aria-label="Dismiss estimate banner"
+            className="p-1 text-[#969AB8] hover:text-[#F58C1F] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Quick Scope Presets */}
+      <div className="space-y-2.5 pb-4 border-b border-[#D8D9E6]">
+        <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#555873]">
+          Quick Scope Presets (Optional · 1-Click Fill)
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {QUICK_PRESETS.map((preset) => {
+            const active = activePresetId === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => applyPreset(preset)}
+                className={`px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.1em] rounded-[2px] border transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#0A1936] text-[#F58C1F] border-[#0A1936]"
+                    : "bg-[#EDEDF5] text-[#0A1936] border-[#D8D9E6] hover:border-[#0A1936]"
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {status === "success" && (
         <div
           role="status"
-          className="p-4 border border-[#171717] bg-[#F4F3EF] text-[#171717] rounded-[2px] flex items-start gap-3"
+          className="p-4 border border-[#0A1936] bg-[#FFFFFF] text-[#0A1936] rounded-[2px] flex items-start gap-3"
         >
-          <CheckCircle2 className="w-5 h-5 text-[#A78B70] shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-[#F58C1F] shrink-0 mt-0.5" />
           <p className="text-sm leading-relaxed">{feedback}</p>
         </div>
       )}
@@ -283,21 +401,23 @@ export const ContactForm: React.FC = () => {
 
         <div>
           <label htmlFor="contact-budget" className={labelClasses}>
-            Budget Range (Optional)
+            Target Budget (INR ₹ or Flexible)
           </label>
-          <select
+          <input
             id="contact-budget"
+            type="text"
             name="budgetRange"
+            list="budget-suggestions"
             value={formData.budgetRange}
             onChange={handleChange}
+            placeholder="Type your budget e.g. ₹10,000 or Flexible"
             className={inputClasses}
-          >
-            {BUDGET_RANGES.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
+          />
+          <datalist id="budget-suggestions">
+            {BUDGET_SUGGESTIONS.map((range) => (
+              <option key={range} value={range} />
             ))}
-          </select>
+          </datalist>
         </div>
       </div>
 
@@ -318,9 +438,9 @@ export const ContactForm: React.FC = () => {
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-xs text-[#777873]">
+        <p className="text-xs text-[#555873]">
           Protected against automated spam. See our{" "}
-          <a href="/privacy-policy" className="underline hover:text-[#171717]">
+          <a href="/privacy-policy" className="underline hover:text-[#0A1936]">
             Privacy Policy
           </a>
           .
@@ -333,11 +453,10 @@ export const ContactForm: React.FC = () => {
           disabled={status === "loading"}
           isLoading={status === "loading"}
         >
-          <span>Send Project Inquiry</span>
-          <Send className="w-3.5 h-3.5" />
+          <Send className="w-4 h-4 mr-2" />
+          <span>{status === "loading" ? "Sending..." : "Submit Project Brief"}</span>
         </Button>
       </div>
     </form>
   );
 };
-

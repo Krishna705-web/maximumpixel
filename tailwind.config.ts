@@ -1,6 +1,6 @@
-import type { NextConfig } from "next";
+import type { Config } from "tailwindcss";
 
-const config: NextConfig = {
+const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,15 +9,16 @@ const config: NextConfig = {
   theme: {
     extend: {
       colors: {
-        canvas: "#F4F3EF",
-        charcoal: "#171717",
-        ink: "#171717",
-        "muted-grey": "#777873",
-        stone: "#DAD8D1",
-        bronze: "#A78B70",
-        "bronze-dark": "#8C7158",
-        "dark-surface": "#1F1F1D",
-        "dark-border": "#2D2D2A",
+        canvas: "#EDEDF5",
+        paper: "#F7F7FA",
+        charcoal: "#121430",
+        ink: "#121430",
+        "brand-navy": "#312E7B",
+        "brand-amber": "#F58C1F",
+        "muted-grey": "#555873",
+        stone: "#D8D9E6",
+        "dark-surface": "#1B1E47",
+        "dark-border": "#2D3168",
       },
       fontFamily: {
         display: ["var(--font-display)", "Manrope", "system-ui", "sans-serif"],

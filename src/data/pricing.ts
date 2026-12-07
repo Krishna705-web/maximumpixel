@@ -1,269 +1,316 @@
 export interface PricingRow {
   service: string;
+  mode: "Edit Only" | "Shoot Only" | "Shoot + Edit";
   included: string;
-  price: string;
+  range: string;
 }
 
-export interface MonthlyPackageTier {
+export interface CategoryPricingGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  contactCategory: string;
+  rows: PricingRow[];
+}
+
+export interface RetainerTrack {
   name: "Starter" | "Growth" | "Pro";
-  reelsPerMonth: string;
-  freePosts?: string;
-  totalShootTime?: string;
-  packageRatePerReel: string;
-  reelsAtStandardRate: string;
-  freePostsValue?: string;
-  totalValueAtStandardRates?: string;
-  monthlyPrice: string;
-  clientSaves: string;
+  cadence: string;
+  shootScope?: string;
+  idealFor: string;
+  rangeHint: string;
+  highlights: string[];
 }
 
 export const PRICING_META = {
-  effectiveDate: "24 November 2026",
-  currencyNote: "All prices in Indian rupees (₹). No GST shown.",
-  studioSummary:
-    "Video and photo shoot and editing studio for handicraft, product and local brands.",
-  quotationValidity: "15 days from date of issue (24 Nov to 9 Dec 2026 for current quotes).",
+  currencyNote: "All indicative starting ranges in INR (₹).",
+  flexibilityNote:
+    "Ranges below are flexible starting ideas built so you only pay for what you need—final quotes are confirmed after discussing shoot hours, locations and edit style.",
+  quotationValidity: "Written custom quotations remain valid for 15 days from date of issue.",
 };
 
-export const VIDEO_SHOOT_EDIT_ROWS: PricingRow[] = [
+export const STARTING_RANGE_HIGHLIGHTS = [
   {
-    service: "Reel, shoot + edit",
-    included: "Shoot up to 1-2 hours, editing, music, captions, basic transitions, 1 revision",
-    price: "₹1,700 / reel",
+    label: "Video Editing Only",
+    range: "Starts ₹1,000 – ₹3,000+",
+    note: "Per edit · Clean cuts, colour & SFX from your clips",
+    href: "#estimator",
   },
   {
-    service: "Reel, shoot only",
-    included: "Raw clips, up to 2 hours shooting, no editing",
-    price: "₹1,000 / reel",
+    label: "On-Location Shoots",
+    range: "Starts ₹2,500 – ₹9,000+",
+    note: "2h quick shoot (₹2,500) · Half-day (₹4,500) · Full-day (₹8,000+)",
+    href: "#estimator",
   },
   {
-    service: "Product video (15-30 sec)",
-    included: "Single product, shoot + edit, music, captions",
-    price: "₹1,000 / product",
+    label: "Complete Shoot + Edit",
+    range: "Starts ₹3,000 – ₹14,500+",
+    note: "1 Hero reel (₹3,000+) or multi-reel half/full-day bundles",
+    href: "#estimator",
   },
   {
-    service: "Video shoot, half day",
-    included: "Up to 4 hours, raw footage for multiple reels, no editing",
-    price: "₹2,500",
+    label: "Monthly Retainers",
+    range: "Starts ₹8,500 – ₹24,000+",
+    note: "Consistent monthly reels + scheduled Jaipur shoot windows",
+    href: "#pricing",
+  },
+] as const;
+
+export const COMMON_BASIC_GROUP: CategoryPricingGroup = {
+  id: "common-basic",
+  title: "Common & Basic Starting Rates",
+  subtitle: "Simple universal baselines—pick a category tab above for Wedding, Planner, or Cafe specifics",
+  contactCategory: "Complete Shoot + Edit",
+  rows: [
+    {
+      service: "Reel Editing Only (Basic to Dynamic)",
+      mode: "Edit Only",
+      included: "Clean cuts, music sync, colour polish & 1 revision from your clips",
+      range: "₹1,000 – ₹3,000+",
+    },
+    {
+      service: "Quick Location Shoot (Up to 2 hrs)",
+      mode: "Shoot Only",
+      included: "Jaipur on-location filming & organized raw clips handover",
+      range: "₹2,500",
+    },
+    {
+      service: "Quick Shoot + Basic Edit (1 Reel)",
+      mode: "Shoot + Edit",
+      included: "2-hr shoot + 1 finished 9:16 vertical reel with colour & sound mix",
+      range: "₹3,000 – ₹3,800",
+    },
+    {
+      service: "Half-Day / Full-Day Raw Shoot",
+      mode: "Shoot Only",
+      included: "Half-day 4 hrs (₹4,500) or Full-day 8 hrs (₹8,000–₹9,000) raw coverage",
+      range: "₹4,500 – ₹9,000",
+    },
+    {
+      service: "Half-Day Shoot + 3–4 Finished Reels",
+      mode: "Shoot + Edit",
+      included: "4-hr Jaipur shoot producing 3–4 colour-graded reels (best value)",
+      range: "₹7,000 – ₹9,500",
+    },
+  ],
+};
+
+export const CATEGORY_PRICING_GROUPS: CategoryPricingGroup[] = [
+  {
+    id: "wedding-houses",
+    title: "Wedding Houses & Families",
+    subtitle: "Funny trend reels, couple entry hype cuts, emotional moments, Haldi, Mayra & Sangeet",
+    contactCategory: "Complete Shoot + Edit",
+    rows: [
+      {
+        service: "Single Wedding Reel (Funny / Entry / Emotional)",
+        mode: "Edit Only",
+        included: "Edited from family or photographer clips, beat sync, colour polish & 1 revision",
+        range: "₹1,200 – ₹2,500",
+      },
+      {
+        service: "Multi-Ceremony Reel Pack (3–5 Reels)",
+        mode: "Edit Only",
+        included: "Mix of Couple Entry, Funny Family Trend, Emotional Highlight & Sangeet cuts",
+        range: "₹3,500 – ₹7,000",
+      },
+      {
+        service: "Ceremony / Function Reel Coverage",
+        mode: "Shoot Only",
+        included: "Dedicated reel-shooter (2–4 hrs ₹2,500–₹4,500 · Full day 8 hrs ₹8,000–₹9,000)",
+        range: "₹2,500 – ₹9,000",
+      },
+      {
+        service: "1 Function Shoot + Hero Reel",
+        mode: "Shoot + Edit",
+        included: "2–3 hr Jaipur shoot + 1 finished Couple Entry / Funny / Ceremony reel",
+        range: "₹3,500 – ₹5,000",
+      },
+      {
+        service: "Multi-Reel Wedding House Pack (3–5 Reels)",
+        mode: "Shoot + Edit",
+        included: "Half/full-function coverage + 3–5 edited vertical reels delivered in 3–5 days",
+        range: "₹8,000 – ₹14,500",
+      },
+    ],
   },
   {
-    service: "Video shoot, full day",
-    included: "Up to 8 hours, raw footage for multiple reels, no editing",
-    price: "₹4,500",
+    id: "event-planners",
+    title: "Event Planners & Decorators",
+    subtitle: "Mandap & floral walkthroughs, BTS-to-reveal reels, anniversary & stage styling",
+    contactCategory: "Complete Shoot + Edit",
+    rows: [
+      {
+        service: "Single Decor / BTS Showcase Cut",
+        mode: "Edit Only",
+        included: "True-tone floral & lighting grade, smooth transitions & 1 revision round",
+        range: "₹1,000 – ₹2,200",
+      },
+      {
+        service: "3-Reel Planner Bundle (BTS + Reveal + Details)",
+        mode: "Edit Only",
+        included: "Cohesive portfolio trio edited from your venue walkthrough & setup clips",
+        range: "₹2,800 – ₹4,800",
+      },
+      {
+        service: "Pre-Event Decor Filming Window",
+        mode: "Shoot Only",
+        included: "Stabilized architectural & detail capture before guests enter (2h ₹2,500 · 4h ₹4,500)",
+        range: "₹2,500 – ₹4,500",
+      },
+      {
+        service: "1 Decor Showcase (Shoot + Edit)",
+        mode: "Shoot + Edit",
+        included: "2-hr pre-event shoot + 1 colour-graded 9:16 planner portfolio reel",
+        range: "₹3,200 – ₹4,200",
+      },
+      {
+        service: "Full Event Decor Package (3–4 Reels)",
+        mode: "Shoot + Edit",
+        included: "Half-day multi-zone decor shoot + BTS, main reveal & detail reels",
+        range: "₹7,000 – ₹12,500",
+      },
+    ],
+  },
+  {
+    id: "cafes-hospitality",
+    title: "Cafes, Restaurants & Hospitality",
+    subtitle: "Twilight ambience, coffee/drink pours, plating close-ups & spatial discovery reels",
+    contactCategory: "Complete Shoot + Edit",
+    rows: [
+      {
+        service: "Cafe / Dish Showcase Reel",
+        mode: "Edit Only",
+        included: "Warm hospitality colour grade, ambient SFX & rhythmic pacing from your clips",
+        range: "₹900 – ₹1,800",
+      },
+      {
+        service: "Location Shoot Window (2h / 4h)",
+        mode: "Shoot Only",
+        included: "2-hr golden/evening shoot (₹2,500) or 4-hr half-day menu shoot (₹4,500)",
+        range: "₹2,500 – ₹4,500",
+      },
+      {
+        service: "1 Hero Ambience Reel (Shoot + Edit)",
+        mode: "Shoot + Edit",
+        included: "2-hr Jaipur location shoot + 1 finished 9:16 cafe reel",
+        range: "₹3,000 – ₹3,800",
+      },
+      {
+        service: "Half-Day Menu & Space Batch (3–4 Reels)",
+        mode: "Shoot + Edit",
+        included: "4-hr shoot producing 3–4 finished reels + 5–6 edited food/space stills",
+        range: "₹7,000 – ₹9,500",
+      },
+    ],
+  },
+  {
+    id: "events-fashion-auto",
+    title: "Events, Parties, Fashion & Automotive",
+    subtitle: "Diwali & private celebrations, ethnic lookbooks & velocity-ramped automotive cuts",
+    contactCategory: "Video Editing",
+    rows: [
+      {
+        service: "Dynamic Automotive / Lookbook / Party Cut",
+        mode: "Edit Only",
+        included: "Speed ramps, whip transitions, custom SFX & colour grade from your footage",
+        range: "₹1,200 – ₹2,800",
+      },
+      {
+        service: "On-Location Coverage (2h / 4h / 8h)",
+        mode: "Shoot Only",
+        included: "2h slot (₹2,500) · Half-day 4h (₹4,500) · Full-day 8h (₹8,000–₹9,000)",
+        range: "₹2,500 – ₹9,000",
+      },
+      {
+        service: "Single Event Aftermovie / Lookbook Reel",
+        mode: "Shoot + Edit",
+        included: "2–3 hr shoot + 1 colour-graded hero reel or 30–60s party recap",
+        range: "₹3,500 – ₹5,500",
+      },
+      {
+        service: "Half-Day Campaign / Multi-Look Batch (3–4 Reels)",
+        mode: "Shoot + Edit",
+        included: "4–5 hr shoot + 3–4 finished reels + teaser cutdowns",
+        range: "₹7,500 – ₹13,000",
+      },
+    ],
   },
 ];
 
-export const EDITING_ONLY_ROWS: PricingRow[] = [
-  {
-    service: "Reel editing (30-40 sec)",
-    included:
-      "Client footage up to 10 min raw, cuts, music, captions, transitions, colour correction, 1 revision",
-    price: "₹800 / reel",
-  },
-  {
-    service: "Photo editing",
-    included: "Colour correction, basic retouch, background clean-up",
-    price: "₹40 / photo (₹30 / photo for 25+ photos)",
-  },
-  {
-    service: "Single image post",
-    included: "Post design from client photos, caption and hashtag suggestions",
-    price: "₹200 / post",
-  },
-  {
-    service: "Carousel post (3-5 slides)",
-    included: "Carousel design from client photos, caption and hashtags",
-    price: "₹400 / post",
-  },
-];
-
-export const PRODUCT_PHOTOGRAPHY_ROWS: PricingRow[] = [
-  {
-    service: "Single product",
-    included: "4 edited photos (front, side, back/detail, close-up), plain or simple background",
-    price: "₹400 / product",
-  },
-  {
-    service: "10 products (40 photos)",
-    included: "Bulk rate, client saves ₹500",
-    price: "₹3,500 (₹350 per product)",
-  },
-  {
-    service: "25 products (100 photos)",
-    included: "Bulk rate, client saves ₹2,000",
-    price: "₹8,000 (₹320 per product)",
-  },
-  {
-    service: "50 products (200 photos)",
-    included: "Bulk rate, client saves ₹6,000",
-    price: "₹14,000 (₹280 per product)",
-  },
-  {
-    service: "Extra photo of same product",
-    included: "Additional angle or detail shot, edited",
-    price: "₹100 / photo",
-  },
-];
-
-export const PRODUCT_PHOTOGRAPHY_NOTE =
-  "Note: products needing complex styling, props or models are priced under Lifestyle, Brand and Artisan Photoshoots.";
-
-export const LIFESTYLE_PHOTOSHOOT_ROWS: PricingRow[] = [
-  {
-    service: "Mini shoot (1 hour)",
-    included: "Up to 10 edited photos; styled product, artisan at work or brand portrait",
-    price: "₹1,200",
-  },
-  {
-    service: "Half day (up to 4 hours)",
-    included: "Up to 25 edited photos, styled scenes, lifestyle and in-use shots",
-    price: "₹3,000",
-  },
-  {
-    service: "Full day (up to 8 hours)",
-    included: "Up to 50 edited photos, multiple setups and locations in the city",
-    price: "₹5,500",
-  },
-];
-
-export const LIFESTYLE_PHOTOSHOOT_NOTE =
-  "Note: client provides products, props, location and model or artisan. Props styling support by us: ₹300 per shoot.";
-
-export const SOCIAL_POSTS_WITH_SHOOT_ROWS: PricingRow[] = [
-  {
-    service: "Single image post",
-    included: "Photo shoot, colour correction, caption and hashtags",
-    price: "₹300 / post",
-  },
-  {
-    service: "Carousel post (3-5 slides)",
-    included: "Photo shoot, colour correction, simple layout, caption and hashtags",
-    price: "₹500 / post",
-  },
-  {
-    service: "Post shot with a reel",
-    included: "Post photos taken during the same reel shoot day",
-    price: "₹150 / post",
-  },
-];
-
-export const MONTHLY_SHOOT_EDIT_PACKAGES: MonthlyPackageTier[] = [
+export const RETAINER_SHOOT_EDIT_TIERS: RetainerTrack[] = [
   {
     name: "Starter",
-    reelsPerMonth: "6",
-    freePosts: "4",
-    totalShootTime: "up to 9 hours",
-    packageRatePerReel: "₹1,350",
-    reelsAtStandardRate: "₹10,200",
-    freePostsValue: "₹1,200",
-    totalValueAtStandardRates: "₹11,400",
-    monthlyPrice: "₹8,100",
-    clientSaves: "₹3,300 (29%)",
+    cadence: "4 Reels / month",
+    shootScope: "1 half-day Jaipur shoot / month",
+    idealFor: "Cafes, decorators & local businesses building steady monthly presence.",
+    rangeHint: "Starts ₹8,500 – ₹11,500",
+    highlights: ["Pre-shoot shot checklist", "Colour & sound polish", "1 revision per reel"],
   },
   {
     name: "Growth",
-    reelsPerMonth: "12",
-    freePosts: "6",
-    totalShootTime: "up to 18 hours",
-    packageRatePerReel: "₹1,250",
-    reelsAtStandardRate: "₹20,400",
-    freePostsValue: "₹1,800",
-    totalValueAtStandardRates: "₹22,200",
-    monthlyPrice: "₹15,000",
-    clientSaves: "₹7,200 (32%)",
+    cadence: "8–10 Reels / month",
+    shootScope: "2 planned half-day shoots / month",
+    idealFor: "Active event planners, clothing labels & hospitality venues scaling reach.",
+    rangeHint: "Starts ₹14,000 – ₹19,500",
+    highlights: ["Dedicated creative direction", "Mix of reels & photo stills", "Priority edit queue"],
   },
   {
     name: "Pro",
-    reelsPerMonth: "20",
-    freePosts: "10",
-    totalShootTime: "up to 30 hours",
-    packageRatePerReel: "₹1,225",
-    reelsAtStandardRate: "₹34,000",
-    freePostsValue: "₹3,000",
-    totalValueAtStandardRates: "₹37,000",
-    monthlyPrice: "₹24,500",
-    clientSaves: "₹12,500 (34%)",
+    cadence: "15+ Reels / month",
+    shootScope: "2–3 full/half-day shoots / month",
+    idealFor: "Multi-outlet brands & high-volume planners needing continuous coverage.",
+    rangeHint: "Starts ₹22,000 – ₹32,000+",
+    highlights: ["Campaign + BTS coverage", "9:16 & 16:9 exports", "Direct producer sync"],
   },
 ];
 
-export const MONTHLY_SHOOT_EDIT_NOTE =
-  "Shoot about 1.5 hours per reel, pooled across the month. Free posts are made from photos taken during the reel shoots and are only available with monthly shoot + edit packages.";
-
-export const MONTHLY_EDIT_ONLY_PACKAGES: MonthlyPackageTier[] = [
+export const ADDONS_ROWS = [
   {
-    name: "Starter",
-    reelsPerMonth: "6",
-    packageRatePerReel: "₹750",
-    reelsAtStandardRate: "₹4,800",
-    monthlyPrice: "₹4,500",
-    clientSaves: "₹300 (6%)",
+    addon: "Urgent 24–48 hour rush turnaround",
+    note: "Scoped flexibly (+20% to +30% depending on cut)",
   },
   {
-    name: "Growth",
-    reelsPerMonth: "12",
-    packageRatePerReel: "₹700",
-    reelsAtStandardRate: "₹9,600",
-    monthlyPrice: "₹8,400",
-    clientSaves: "₹1,200 (13%)",
+    addon: "Extra revision rounds beyond included pass",
+    note: "Scoped transparently before extra edits",
   },
   {
-    name: "Pro",
-    reelsPerMonth: "20",
-    packageRatePerReel: "₹650",
-    reelsAtStandardRate: "₹16,000",
-    monthlyPrice: "₹13,000",
-    clientSaves: "₹3,000 (19%)",
-  },
-];
-
-export const MONTHLY_EDIT_ONLY_NOTE =
-  "Client supplies footage; no shoot and no posts included. Posts are not included in editing-only packages: ₹200 single / ₹400 carousel. Packages are for one month of service, paid 100% in advance.";
-
-export const ADDONS_ROWS: { addon: string; rate: string }[] = [
-  { addon: "Extra shoot hour (beyond included time)", rate: "₹500 / hour" },
-  { addon: "Reel longer than 40 sec", rate: "₹500 shoot + edit / ₹300 editing only" },
-  { addon: "Extra revision round", rate: "₹300 reels / ₹200 editing and photos" },
-  { addon: "Raw footage beyond 10 min per reel (editing only)", rate: "₹200 per extra 10 min" },
-  { addon: "Urgent delivery (within 24 hours)", rate: "+30% of job price" },
-  { addon: "Raw footage / original files handover", rate: "₹1,000 per project" },
-  {
-    addon: "Extra posts beyond a package",
-    rate: "₹200 / ₹400 (editing only), ₹300 / ₹500 (with shoot)",
+    addon: "Raw camera footage & editable project file handover",
+    note: "Available upon written agreement",
   },
   {
-    addon: "Voiceover, custom graphic design, logo work, festival creatives, paid music, drone",
-    rate: "Quoted separately",
+    addon: "Outstation travel, venue permits, drone or voiceover",
+    note: "Actuals / custom quoted in advance",
   },
-  { addon: "Travel outside the city", rate: "Actual cost, quoted separately" },
 ];
 
 export const PRICING_TERMS = [
   {
-    label: "Delivery",
+    label: "Flexible Custom Quotes",
     detail:
-      "Reels 3-5 days after the shoot (2-3 days for editing only, after complete files are received). Photos 2-3 days after the shoot.",
+      "Every figure on this page is an indicative launch starting idea—final pricing adjusts fairly after discussing shoot hours, venue locations, and edit style.",
+  },
+  {
+    label: "Delivery Windows",
+    detail:
+      "Typically 3–5 days after Shoot + Edit sessions, and 2–3 days after complete raw files are received for editing-only projects.",
   },
   {
     label: "Revisions",
-    detail: "1 round included per job; extra rounds charged as listed under Add-ons.",
+    detail: "1 structured revision round included per deliverable; extra passes are scoped transparently in advance.",
   },
   {
-    label: "Payment",
-    detail: "Monthly packages 100% in advance. Single jobs 50% advance, 50% on delivery.",
+    label: "Payment Schedule",
+    detail: "Monthly retainers billed in advance; single projects follow 50% booking advance and 50% upon master delivery.",
   },
   {
-    label: "Client provides",
+    label: "Client Provides",
     detail:
-      "Products, location, script ideas or references (shoot jobs); raw footage and photos in good quality, brand logo, captions and music preferences (editing-only jobs).",
+      "Products, venue access & references for shoots; organized raw clips, logos & music preferences for editing-only work.",
   },
   {
-    label: "Usage",
-    detail:
-      "The client may use final content on their own social media and website. Raw footage and project files only if agreed and paid for.",
-  },
-  {
-    label: "Quotation validity",
-    detail: "15 days from date of issue (24 Nov to 9 Dec 2026 for current quotes).",
+    label: "Quotation Validity",
+    detail: "Written custom project proposals remain valid for 15 days from date of issue.",
   },
 ];
 
@@ -272,15 +319,4 @@ export const STUDIO_GEAR = [
   { category: "Graphics", tools: "Canva, Photoshop, plus AI tools" },
   { category: "Video editing", tools: "CapCut and Instagram Edits" },
   { category: "Shoot gear", tools: "iPhone 15, vivo X300, Canon 700D (kit lens only)" },
-];
-
-export const QUICK_CHEAT_SHEET: { need: string; price: string }[] = [
-  { need: "1 reel, shoot + edit", price: "₹1,700" },
-  { need: "1 reel, edit only", price: "₹800" },
-  { need: "1 single post (with shoot / edit only)", price: "₹300 / ₹200" },
-  { need: "1 carousel (with shoot / edit only)", price: "₹500 / ₹400" },
-  { need: "Monthly shoot + edit (6 / 12 / 20 reels)", price: "₹8,100 / ₹15,000 / ₹24,500" },
-  { need: "Monthly edit only (6 / 12 / 20 reels)", price: "₹4,500 / ₹8,400 / ₹13,000" },
-  { need: "Product photos, 1 product (4 photos)", price: "₹400" },
-  { need: "Photoshoot half day / full day", price: "₹3,000 / ₹5,500" },
 ];
