@@ -3,6 +3,7 @@ import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { COMPANY_INFO, SOCIAL_LINKS } from "@/data/company";
 
 const manrope = Manrope({
@@ -251,6 +252,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1 w-full">{children}</main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );

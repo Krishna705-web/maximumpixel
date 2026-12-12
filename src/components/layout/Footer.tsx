@@ -80,6 +80,11 @@ export const Footer: React.FC = () => {
                   Event Company &amp; Wedding Reels
                 </Link>
               </li>
+              <li>
+                <Link href="/jaipur/remote-reel-editing-india" className="text-[#D8D9E6] hover:text-[#FFFFFF] transition-colors">
+                  24–48h Remote Reel Editing
+                </Link>
+              </li>
             </ul>
           </div>
 

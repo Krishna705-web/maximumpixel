@@ -411,6 +411,73 @@ export const JAIPUR_SEO_PAGES: JaipurSeoLanding[] = [
     defaultService: "Complete Shoot + Edit",
     defaultBudget: "₹3,500 – ₹12,000",
   },
+  {
+    slug: "remote-reel-editing-india",
+    title: "24–48h Remote Reel Editor India & Jaipur",
+    metaDescription:
+      "Fast 24–48 hour remote Instagram reel editing across India & Jaipur. Paid trial reel from ₹900, Hinglish/English captions, colour grading & monthly plans.",
+    eyebrow: "Pan-India Remote Post-Production · 24–48h Delivery",
+    headline: "24–48H REMOTE REEL EDITING ACROSS INDIA.",
+    intro:
+      "Already shooting clips on your phone or camera? Send raw footage via Google Drive from anywhere in Jaipur, Mumbai, Delhi, Bengaluru, or Pune and receive crisp, retention-paced 9:16 reels with Hinglish/English captions, SFX, and colour polish in 24–48 hours.",
+    targetKeywords: [
+      "freelance video editor Jaipur",
+      "remote Instagram reel editor India",
+      "24 to 48 hour reel editing service",
+      "paid trial reel edit India",
+      "Hinglish captions reel editor",
+      "monthly reel editing package India",
+    ],
+    popularFormats: [
+      {
+        name: "Single Paid Trial Reel (₹900 – ₹1,200)",
+        detail: "Test our pacing, colour LUT, and audio sync on 1 reel before committing to a bundle.",
+        range: "₹900 – ₹1,200",
+      },
+      {
+        name: "Dynamic Retention Edit + Captions",
+        detail: "Fast hooks, beat-synced transitions, kinetic Hinglish/English subtitles & SFX.",
+        range: "₹1,200 – ₹2,500",
+      },
+      {
+        name: "Monthly Retainer (12–20 Reels/Month)",
+        detail: "Dedicated editing queue via Google Drive with consistent 24–48h turnaround.",
+        range: "₹8,500 – ₹24,000+",
+      },
+    ],
+    reelIdeas: [
+      {
+        title: "Talking-Head Hook + B-Roll Cutaways",
+        hook: "Tighten pauses, punch in on key phrases, and layer animated Hinglish/English captions in the first 2 seconds.",
+      },
+      {
+        title: "Speed-Ramped Montage & Beat Sync",
+        hook: "Transform casual phone clips into rhythmic, colour-graded reels synced to trending audio.",
+      },
+      {
+        title: "Multi-Reel Monthly Content Bank",
+        hook: "Batch-send raw footage once a week and get ready-to-post vertical exports back in 24–48 hours.",
+      },
+    ],
+    nicheFaq: [
+      {
+        q: "Can I book one paid trial reel before choosing a monthly package?",
+        a: "Yes. New brands, agencies, and creators can test 1 paid trial reel edit (₹900–₹1,200) to review our pacing, captions, and colour grade before booking monthly retainers.",
+      },
+      {
+        q: "How do I send raw footage for remote reel editing?",
+        a: "Upload clips to Google Drive (or wetransfer/Dropbox) and share the link—we deliver the edited 9:16 MP4 back via Drive within 24–48 hours.",
+      },
+      {
+        q: "Do you add dynamic Hinglish and English captions?",
+        a: "Yes. We customize clean, scroll-stopping English or Hinglish subtitles matched to your brand font and safe zones.",
+      },
+    ],
+    relatedCategories: ["Cafe", "Automotive", "Events & Parties"],
+    jaipurAreas: "Jaipur Studio · Remote Delivery for Mumbai, Delhi NCR, Bengaluru, Pune & Pan-India",
+    defaultService: "Video Editing",
+    defaultBudget: "₹1,000 – ₹2,500",
+  },
 ];
 
 export function getJaipurSeoPage(slug: string): JaipurSeoLanding | undefined {
