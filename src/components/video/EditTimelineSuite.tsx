@@ -160,7 +160,7 @@ export const EditTimelineSuite: React.FC<EditTimelineSuiteProps> = ({
               muted={isMuted}
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               onTimeUpdate={() => {
                 if (videoRef.current) setCurrentTime(videoRef.current.currentTime);
               }}

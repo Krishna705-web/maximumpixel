@@ -95,7 +95,7 @@ export const CapabilitiesInteractive: React.FC = () => {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-hidden="true"
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
                   isHovered ? "opacity-90" : "opacity-0"

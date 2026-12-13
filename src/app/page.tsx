@@ -176,10 +176,10 @@ export default function HomePage() {
             <div className="space-y-3">
               <p className="editorial-label text-[#C96810]">02 / Portfolio</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-[#0A1936]">
-                SELECTED WORK.
+                SELECTED VIDEO SHOOT &amp; REEL WORK.
               </h2>
               <p className="text-sm sm:text-base text-[#555873] max-w-md">
-                A selection of projects, ideas and visual stories.
+                A selection of Jaipur video shoots, reel editing projects and visual stories.
               </p>
             </div>
 
@@ -219,7 +219,7 @@ export default function HomePage() {
             <div className="space-y-3">
               <p className="editorial-label text-[#F58C1F]">03 / Capabilities</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-[#F7F7FA]">
-                PRODUCTION MEETS PRECISION.
+                JAIPUR VIDEO SHOOTS &amp; REEL EDITING.
               </h2>
             </div>
 
@@ -240,7 +240,7 @@ export default function HomePage() {
               <div className="space-y-2">
                 <p className="editorial-label text-[#F58C1F]">03B / Inside the Cut</p>
                 <h3 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.025em] text-[#F7F7FA]">
-                  ANATOMY OF A COMMERCIAL EDIT.
+                  ANATOMY OF A REEL EDITING TIMELINE.
                 </h3>
                 <p className="text-sm text-[#C8CBE0] max-w-xl">
                   Scrub the sequence, jump between camera cuts (V1), toggle colour grading (V2) and inspect how foley rhythm (A1) shapes the final reel.
@@ -269,7 +269,7 @@ export default function HomePage() {
             <div className="space-y-3">
               <p className="editorial-label text-[#C96810]">04 / Workflow</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-[#0A1936]">
-                FROM CONCEPT TO FINAL CUT.
+                JAIPUR VIDEO SHOOT TO FINAL EDIT.
               </h2>
             </div>
             <p className="text-xs uppercase tracking-[0.14em] text-[#555873]">

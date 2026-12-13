@@ -146,7 +146,7 @@ export const ProcessInteractive: React.FC = () => {
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="h-full w-full object-cover opacity-[0.34] grayscale-[35%] contrast-[1.08] scale-[1.03]"
                 >
                   <source src={stageMeta.videoUrl} type="video/mp4" />

@@ -57,7 +57,7 @@ function ConceptTreatmentFrame({ project }: { project: ProjectItem }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-hidden="true"
           className={`absolute inset-0 w-full h-full object-cover grayscale-[35%] transition-opacity duration-300 ${
             hovered ? "opacity-[0.36]" : "opacity-0"
