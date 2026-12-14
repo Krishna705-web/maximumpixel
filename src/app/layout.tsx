@@ -257,12 +257,12 @@ export default function RootLayout({
         <WhatsAppFloat />
         <Analytics />
         <Script
-          id="google-tag-gtm"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NLGSR2ZT"
+          id="google-analytics-gtag"
+          src="https://www.googletagmanager.com/gtag/js?id=G-4XYNC5TKM9"
           strategy="afterInteractive"
         />
-        <Script id="google-tag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'GTM-NLGSR2ZT');`}
+        <Script id="google-analytics-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4XYNC5TKM9');`}
         </Script>
       </body>
     </html>
