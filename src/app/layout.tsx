@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Manrope, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -253,6 +255,15 @@ export default function RootLayout({
         <main className="flex-1 w-full">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <Analytics />
+        <Script
+          id="google-tag-gtm"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NLGSR2ZT"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'GTM-NLGSR2ZT');`}
+        </Script>
       </body>
     </html>
   );
