@@ -11,9 +11,9 @@ import { IndustryAndBudgetSeoSection } from "@/components/services/IndustryAndBu
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export const metadata: Metadata = {
-  title: "Video Shoot & Reel Editing Services Jaipur",
+  title: "Jaipur Video Shoot ₹2.5k & Edit ₹900+",
   description:
-    "Jaipur video shoots, reel editing & photography starting from ₹1,000. Paid trial reels, 24–48h turnarounds & custom budget quotes for brands & events.",
+    "Jaipur video shoots starting from ₹2,500 & reel editing from ₹900+. Paid trial reels, 24–48h turnarounds & custom budget quotes for brands & events.",
   keywords: [
     "video shoot and edit jaipur",
     "instagram reel editor jaipur",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     canonical: "/services",
   },
   openGraph: {
-    title: "Video Shoot & Reel Editing Services Jaipur | Maximum Pixel",
+    title: "Jaipur Video Shoot ₹2.5k & Edit ₹900+ | Maximum Pixel",
     description:
-      "Jaipur video shoots, 24–48h reel editing & jewellery/product/real estate production starting from ₹1,000 with an interactive budget quote planner.",
+      "Jaipur video shoots starting from ₹2,500 & 24–48h reel editing from ₹900+ with an interactive custom budget quote planner.",
     url: `${COMPANY_INFO.siteUrl}/services`,
   },
 };
